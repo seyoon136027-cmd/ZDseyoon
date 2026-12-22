@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZD스포츠 원단 · 아트워크 · 폰트 · 사이즈 가이드 | 영업팀 대리 장세윤</title>
-  <meta property="og:title" content="ZD스포츠 원단 · 아트워크 · 폰트 · 사이즈 가이드" />
-  <meta property="og:description" content="유니폼·아우터 원단, 아트워크/글씨체, 컬러 가이드, 유니폼 실측·아우터 추천 사이즈표" />
+  <title>ZD스포츠 품목별 가이드 | 영업팀 대리 장세윤</title>
+  <meta property="og:title" content="ZD스포츠 품목별 가이드 (원단 · 사이즈 · 아트워크 · 폰트)" />
+  <meta property="og:description" content="유니폼 · 하프집업 · 트랙자켓 · 윈드브레이커 · 패딩 베스트 · 하프패딩 원단/사이즈/폰트 가이드" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(20, 20, 22, 0.94);
+      background: rgba(20, 20, 22, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.10);
@@ -30,7 +30,7 @@
     .topbar-inner {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 16px 10px;
+      padding: 13px 16px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -39,9 +39,9 @@
     .back {
       color: #d8dade;
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.08);
       white-space: nowrap;
@@ -52,31 +52,63 @@
       color: #fff;
       letter-spacing: -0.02em;
     }
-    .tabs {
+    /* Row 1: Product selector grid */
+    .product-grid {
       max-width: 680px;
       margin: 0 auto;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 16px 12px;
-      scrollbar-width: none;
+      padding: 4px 16px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .prod-btn {
+      border: 1px solid rgba(255, 255, 255, 0.15);
       background: rgba(255, 255, 255, 0.05);
       color: #cfd2d7;
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
-      padding: 8px 14px;
+      padding: 9px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .prod-btn.active {
+      background: #fafafa;
+      color: #141416;
+      border-color: #fafafa;
+      font-weight: 700;
+    }
+    /* Row 2: Sub-tabs for the active product */
+    .subtabs-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(26, 27, 31, 0.92);
+    }
+    .subtabs {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 9px 16px;
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #c2c6ce;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
     }
-    .tab.active {
-      background: #fafafa;
-      color: #161618;
+    .subtab.active {
+      background: #2f3138;
+      color: #ffffff;
       border-color: #fafafa;
       font-weight: 700;
     }
@@ -85,13 +117,22 @@
       margin: 0 auto;
       padding: 18px 16px 96px;
     }
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .hero-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
     .sec-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      margin: 8px 0 4px;
       letter-spacing: -0.02em;
+    }
+    .sec-tag {
+      font-size: 11.5px;
+      color: #9ea3ac;
+      white-space: nowrap;
     }
     .sec-sub {
       font-size: 12.5px;
@@ -107,7 +148,7 @@
       margin-bottom: 14px;
     }
     .card h3 {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       margin-bottom: 10px;
       color: #fff;
@@ -154,9 +195,19 @@
       color: #b8bcc4;
       line-height: 1.5;
     }
+    .size-callout {
+      background: #272930;
+      border-left: 3px solid #fafafa;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #f0f2f5;
+      margin-bottom: 12px;
+    }
     .img-box {
       background: #fff;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       margin-top: 10px;
     }
@@ -169,29 +220,14 @@
     .hint {
       font-size: 11.5px;
       color: #8f949d;
-      margin-top: 6px;
+      margin-top: 7px;
       text-align: center;
     }
-    .tip-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 4px;
-    }
-    .tip-table th, .tip-table td {
-      padding: 10px 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-      vertical-align: top;
-      line-height: 1.45;
-    }
-    .tip-table th { color: #9ea3ac; font-weight: 500; font-size: 12px; }
-    .tip-table tr:last-child td { border-bottom: none; }
     .cta-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       z-index: 25;
-      background: rgba(20, 20, 22, 0.94);
+      background: rgba(20, 20, 22, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -220,7 +256,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       overflow: auto;
       -webkit-overflow-scrolling: touch;
       padding: 56px 8px 24px;
@@ -247,152 +283,23 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="back" href="./">← 명함으로</a>
-      <div class="brand">ZD스포츠 가이드</div>
+      <div class="brand">ZD스포츠 품목별 가이드</div>
       <div style="width:68px;"></div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="fabric">원단 설명</button>
-      <button class="tab" data-tab="size">사이즈표</button>
-      <button class="tab" data-tab="artwork">아트워크 · 폰트</button>
-      <button class="tab" data-tab="color">컬러 가이드</button>
-      <button class="tab" data-tab="care">세탁 · 배송</button>
-    </nav>
+    <div class="product-grid" id="product-grid">
+      <button class="prod-btn" data-prod="uniform">유니폼</button>
+      <button class="prod-btn" data-prod="halfzip">하프집업</button>
+      <button class="prod-btn" data-prod="trackjacket">트랙자켓</button>
+      <button class="prod-btn" data-prod="windbreaker">윈드브레이커</button>
+      <button class="prod-btn" data-prod="paddingvest">패딩 베스트</button>
+      <button class="prod-btn" data-prod="halfpadding">하프패딩</button>
+    </div>
+    <div class="subtabs-wrap">
+      <div class="subtabs" id="subtabs"></div>
+    </div>
   </header>
 
-  <main>
-    <!-- 1. 원단 설명 -->
-    <section class="panel active" id="panel-fabric">
-      <h2 class="sec-title">유니폼 원단 5종</h2>
-      <p class="sec-sub">ZD 유니폼 공식 상세 안내 기준 · 프리미엄PK / TMESH는 장당 +10,000원</p>
-      <div class="card">
-        <div class="spec-list">
-          <div class="spec-item">
-            <div class="spec-name"><span>인터록</span><span class="badge">기본 원단</span></div>
-            <div class="spec-desc">인쇄가 매우 선명하고 가볍고 부드럽습니다. 내구성과 신축성이 뛰어납니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>기능성PK</span><span class="badge">기본 원단</span></div>
-            <div class="spec-desc">에어로실버 기능성 원단. 빠르게 흡수·건조되고 세탁 후에도 구김과 변형이 적습니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>프리미엄PK</span><span class="badge badge-hi">장당 +10,000원</span></div>
-            <div class="spec-desc">부드럽고 쾌적한 최고급 원단입니다. 벨크로 등 날카로운 곳에 올이 나갈 수 있습니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>TMESH</span><span class="badge badge-hi">장당 +10,000원</span></div>
-            <div class="spec-desc">신축성 있는 최고급 원단으로 부드럽고 가벼우며 내구성도 준수합니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>그리드</span><span class="badge">양면 전용</span></div>
-            <div class="spec-desc">그리드 조직감에 얇고 가벼운 촉감. 단면 제작도 가능하나 기간이 더 소요됩니다.</div>
-          </div>
-        </div>
-        <div class="img-box"><img src="guide/uniform-fabric.webp" alt="ZD 유니폼 원단 5종 실물 스와치" loading="lazy" /></div>
-        <div class="hint">이미지를 눌러 크게 볼 수 있어요</div>
-      </div>
-
-      <h2 class="sec-title" style="margin-top:22px;">아우터 원단 5종</h2>
-      <p class="sec-sub">하프집업 · 트랙자켓 4종 + 윈드브레이커 우븐</p>
-      <div class="card">
-        <div class="spec-list">
-          <div class="spec-item">
-            <div class="spec-name"><span>인터록본딩</span><span class="badge">하프집업·트랙자켓</span></div>
-            <div class="spec-desc">3겹 본딩(겉감·방수 코팅·메쉬 안감)으로 방수·방풍과 내구성이 좋습니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>벤트리</span><span class="badge">하프집업·트랙자켓</span></div>
-            <div class="spec-desc">고기능성 사방 스트레치 원단으로 신축성과 착용감이 뛰어납니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>쿠션지</span><span class="badge">하프집업·트랙자켓</span></div>
-            <div class="spec-desc">부드러운 착용감과 높은 신축성. 가을·겨울 환절기에 적합합니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>쿠션기모지</span><span class="badge">하프집업·트랙자켓</span></div>
-            <div class="spec-desc">기능성 스판 기모 소재로 보온성이 매우 뛰어나고 신축성도 우수합니다.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-name"><span>우븐</span><span class="badge">윈드브레이커</span></div>
-            <div class="spec-desc">가볍고 얇지만 보온성이 좋고 생활 방수가 가능한 바람막이 소재입니다.</div>
-          </div>
-        </div>
-        <div class="img-box"><img src="guide/outer-fabric.webp" alt="ZD 하프집업·트랙자켓 원단 4종" loading="lazy" /></div>
-        <div class="img-box"><img src="guide/wind-fabric.webp" alt="ZD 윈드브레이커 우븐 원단" loading="lazy" /></div>
-        <div class="hint">이미지를 눌러 크게 볼 수 있어요</div>
-      </div>
-    </section>
-
-    <!-- 2. 사이즈표 -->
-    <section class="panel" id="panel-size">
-      <h2 class="sec-title">유니폼 · 아우터 사이즈 가이드</h2>
-      <p class="sec-sub">아우터 추천 사이즈는 ZD 유니폼 실측 사이즈 기준입니다.</p>
-
-      <div class="card">
-        <h3>아우터 5종 추천 사이즈 팁 <span class="badge">유니폼 기준</span></h3>
-        <table class="tip-table">
-          <thead>
-            <tr><th style="width:30%;">품목</th><th>원단 / 체형별 추천</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>하프집업 · 트랙자켓</strong></td>
-              <td>• 인터록본딩: <strong>한 치수 업</strong><br />• 쿠션지 · 쿠션기모지: <strong>유니폼과 동일</strong><br />• 벤트리: 유니폼 기준 상담</td>
-            </tr>
-            <tr>
-              <td><strong>윈드브레이커</strong><br /><span style="color:#8f949d;font-size:11.5px;">우븐 · 생활방수</span></td>
-              <td>• <strong>유니폼 기준 한 치수 다운</strong> 추천<br />• 넥타입 선택: 목지퍼 · 목밴딩 · 하프집업</td>
-            </tr>
-            <tr>
-              <td><strong>패딩 베스트 · 하프패딩</strong><br /><span style="color:#8f949d;font-size:11.5px;">7온스 경량 보온</span></td>
-              <td>• 마른 체형: <strong>유니폼과 동일</strong><br />• 배가 나왔거나 덩치 있는 체형: <strong>한 치수 업</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <h3>윈드브레이커 넥타입 3종</h3>
-        <div class="img-box"><img src="guide/wind-neckguide.webp" alt="ZD 윈드브레이커 넥타입 3종" loading="lazy" /></div>
-        <div class="hint">목지퍼(사선 지퍼) · 목밴딩(라운드넥) · 하프집업(중앙 지퍼)</div>
-      </div>
-
-      <div class="card">
-        <h3>유니폼 공식 실측 사이즈표</h3>
-        <div class="img-box"><img src="guide/uniform-size.webp" alt="ZD 유니폼 공식 사이즈표" loading="lazy" /></div>
-        <div class="hint">길게 이어진 표입니다 · 눌러서 확대한 뒤 손가락으로 키워 보세요</div>
-      </div>
-    </section>
-
-    <!-- 3. 아트워크 · 폰트 -->
-    <section class="panel" id="panel-artwork">
-      <h2 class="sec-title">아트워크 · 글씨체(폰트) 가이드</h2>
-      <p class="sec-sub">등번호 · 영문/한글 마킹 폰트와 아트워크 샘플 모음입니다. 이미지를 눌러 크게 보세요.</p>
-      <div class="card">
-        <h3>공식 아트워크 · 폰트 전체표</h3>
-        <div class="img-box"><img src="guide/artwork-fonts.webp" alt="ZD스포츠 공식 아트워크 및 폰트 가이드" loading="lazy" /></div>
-        <div class="hint">세로로 긴 이미지입니다 · 탭 후 확대해서 보실 수 있어요</div>
-      </div>
-    </section>
-
-    <!-- 4. 컬러 가이드 -->
-    <section class="panel" id="panel-color">
-      <h2 class="sec-title">공식 컬러 가이드</h2>
-      <p class="sec-sub">원하시는 색상이 가이드에 없을 경우, 사진과 함께 문의하시면 최대한 비슷한 색으로 맞춰 드립니다.</p>
-      <div class="card">
-        <h3>COLOR GUIDE</h3>
-        <div class="img-box"><img src="guide/color-guide.webp" alt="ZD스포츠 컬러 가이드" loading="lazy" /></div>
-      </div>
-    </section>
-
-    <!-- 5. 세탁 · 배송 -->
-    <section class="panel" id="panel-care">
-      <h2 class="sec-title">세탁 · 취급 주의사항 · 배송 안내</h2>
-      <p class="sec-sub">커스텀 제품은 주문 제작 상품으로 시안 확정 후 교환·반품이 어렵습니다.</p>
-      <div class="card">
-        <div class="img-box"><img src="guide/care-delivery.webp" alt="ZD스포츠 세탁 주의사항 및 배송 안내" loading="lazy" /></div>
-      </div>
-    </section>
-  </main>
+  <main id="content"></main>
 
   <div class="cta-bar">
     <div class="cta-inner">
@@ -408,36 +315,275 @@
 
   <script>
     (function () {
-      var tabs = document.querySelectorAll('.tab');
-      var panels = document.querySelectorAll('.panel');
-      function openTab(id) {
-        tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.tab === id); });
-        panels.forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + id); });
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () {
-          openTab(t.dataset.tab);
-          history.replaceState(null, '', '#' + t.dataset.tab);
-        });
-      });
-      var h = (location.hash || '').replace('#', '');
-      if (h && document.getElementById('panel-' + h)) openTab(h);
+      var UNIFORM_FABRICS = [
+        { name: '인터록', badge: '기본 원단', desc: '인쇄가 매우 선명하고 가볍고 부드럽습니다. 내구성과 신축성이 뛰어납니다.' },
+        { name: '기능성PK', badge: '기본 원단', desc: '에어로실버 기능성 원단. 빠르게 흡수·건조되고 세탁 후에도 구김과 변형이 적습니다.' },
+        { name: '프리미엄PK', badge: '장당 +10,000원', hi: true, desc: '부드럽고 쾌적한 최고급 원단입니다. 벨크로 등 날카로운 곳에 올이 나갈 수 있습니다.' },
+        { name: 'TMESH', badge: '장당 +10,000원', hi: true, desc: '신축성 있는 최고급 원단으로 부드럽고 가벼우며 내구성도 준수합니다.' },
+        { name: '그리드', badge: '양면 전용', desc: '그리드 조직감에 얇고 가벼운 촉감. 단면 제작도 가능하나 기간이 더 소요됩니다.' }
+      ];
 
+      var OUTER_FABRICS = [
+        { name: '인터록본딩', badge: '3겹 방수·방풍', desc: '겉감과 부드러운 메쉬 안감 사이에 방수 코팅지를 결합했습니다.' },
+        { name: '벤트리', badge: '4방 스트레치', desc: '고기능성 사방 스트레치 원단으로 신축성과 착용감이 뛰어납니다.' },
+        { name: '쿠션지', badge: '환절기 추천', desc: '부드러운 착용감과 높은 신축성. 가을·겨울 환절기에 좋습니다.' },
+        { name: '쿠션기모지', badge: '겨울 보온', desc: '기능성 스판 기모 소재로 보온성이 매우 뛰어나고 신축성도 우수합니다.' }
+      ];
+
+      function specHtml(list) {
+        return '<div class="spec-list">' + list.map(function (it) {
+          return '<div class="spec-item">' +
+            '<div class="spec-name"><span>' + it.name + '</span><span class="badge' + (it.hi ? ' badge-hi' : '') + '">' + it.badge + '</span></div>' +
+            '<div class="spec-desc">' + it.desc + '</div></div>';
+        }).join('') + '</div>';
+      }
+
+      function imgCard(title, src, alt, hint) {
+        return '<div class="card">' +
+          (title ? '<h3>' + title + '</h3>' : '') +
+          '<div class="img-box"><img src="' + src + '" alt="' + alt + '" loading="lazy" /></div>' +
+          (hint ? '<div class="hint">' + hint + '</div>' : '') +
+          '</div>';
+      }
+
+      var DATA = {
+        uniform: {
+          title: '유니폼',
+          tag: 'UNIFORM',
+          sub: '커스텀 유니폼 원단 5종 · 실측 사이즈 · 아트워크/폰트 안내',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>유니폼 원단 5종 <span class="badge">실물 스와치</span></h3>' + specHtml(UNIFORM_FABRICS) +
+                    '<div class="img-box"><img src="guide/uniform-fabric.webp" alt="유니폼 원단 5종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: imgCard('유니폼 공식 실측 사이즈표', 'guide/uniform-size.webp', 'ZD 유니폼 사이즈표', '길게 이어진 표입니다 · 눌러서 확대한 뒤 손가락으로 키워 보세요')
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 등번호 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '세로로 긴 가이드입니다 · 탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '가이드에 없는 색상은 사진과 함께 문의하시면 최대한 맞춰 드립니다')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '커스텀 제품은 주문 제작으로 시안 확정 후 교환·반품이 어렵습니다')
+            }
+          }
+        },
+        halfzip: {
+          title: '하프집업',
+          tag: 'HALF-ZIP',
+          sub: '원단 4종 선택 가능 · 사이즈는 ZD 유니폼 실측 기준',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>하프집업 원단 4종 <span class="badge">실물 스와치</span></h3>' + specHtml(OUTER_FABRICS) +
+                    '<div class="img-box"><img src="guide/outer-fabric.webp" alt="하프집업 원단 4종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>하프집업 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>인터록본딩</strong>: 유니폼 기준 <strong>한 치수 업</strong><br />• <strong>쿠션지 · 쿠션기모지</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>벤트리</strong>: 유니폼 기준 상담 권장</div>' +
+                    '<div class="img-box"><img src="guide/uniform-size.webp" alt="기준 유니폼 실측 사이즈표" /></div><div class="hint">기준이 되는 ZD 유니폼 공식 사이즈표 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '원하는 색이 없으면 사진으로 문의해 주세요')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        trackjacket: {
+          title: '트랙자켓',
+          tag: 'TRACK JACKET',
+          sub: '원단 4종 선택 가능 · 하프집업과 사이즈 기준 동일',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>트랙자켓 원단 4종 <span class="badge">실물 스와치</span></h3>' + specHtml(OUTER_FABRICS) +
+                    '<div class="img-box"><img src="guide/outer-fabric.webp" alt="트랙자켓 원단 4종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>트랙자켓 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>인터록본딩</strong>: 유니폼 기준 <strong>한 치수 업</strong><br />• <strong>쿠션지 · 쿠션기모지</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>벤트리</strong>: 유니폼 기준 상담 권장</div>' +
+                    '<div class="img-box"><img src="guide/uniform-size.webp" alt="기준 유니폼 실측 사이즈표" /></div><div class="hint">기준이 되는 ZD 유니폼 공식 사이즈표 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        windbreaker: {
+          title: '윈드브레이커',
+          tag: 'WINDBREAKER',
+          sub: '우븐 소재 · 생활방수 · 넥타입 3종 선택 가능',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>윈드브레이커 우븐 원단 <span class="badge">생활방수</span></h3>' +
+                    specHtml([{ name: '우븐 (WOVEN)', badge: '기본 원단', desc: '가볍고 얇지만 보온성이 뛰어나고 생활 방수가 가능한 바람막이 소재입니다.' }]) +
+                    '<div class="img-box"><img src="guide/wind-fabric.webp" alt="윈드브레이커 우븐 원단" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            neck: {
+              label: '넥타입',
+              html: imgCard('넥타입 3종 선택 (주문 시 지정)', 'guide/wind-neckguide.webp', '윈드브레이커 넥타입 3종', '목지퍼(사선 지퍼) · 목밴딩(라운드넥) · 하프집업(중앙 지퍼)')
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>윈드브레이커 추천 사이즈 <span class="badge badge-hi">한 치수 다운</span></h3>' +
+                    '<div class="size-callout">• <strong>유니폼 기준 한 치수 다운</strong>해서 선택해 주세요.<br />• 넉넉한 오버핏을 원하시면 유니폼과 동일 사이즈로 문의해 주세요.</div>' +
+                    '<div class="img-box"><img src="guide/uniform-size.webp" alt="기준 유니폼 실측 사이즈표" /></div><div class="hint">기준이 되는 ZD 유니폼 공식 사이즈표 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        paddingvest: {
+          title: '패딩 베스트',
+          tag: 'PADDING VEST',
+          sub: '7온스 경량 보온 충전재 · 체형별 사이즈 추천',
+          tabs: {
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>패딩 베스트 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>마른 체형</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>배가 나왔거나 덩치가 있는 체형</strong>: <strong>한 치수 업</strong> 추천</div>' +
+                    '<div class="img-box"><img src="guide/uniform-size.webp" alt="기준 유니폼 실측 사이즈표" /></div><div class="hint">기준이 되는 ZD 유니폼 공식 사이즈표 (눌러서 확대)</div></div>'
+            },
+            info: {
+              label: '특징',
+              html: '<div class="card"><h3>패딩 베스트 사양</h3>' +
+                    specHtml([{ name: '7온스 충전재', badge: '경량 보온', desc: '두툼하지 않아 활동성이 좋고, 훈련·대기 시 체온 유지에 적합합니다.' }]) + '</div>'
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        halfpadding: {
+          title: '하프패딩',
+          tag: 'HALF PADDING',
+          sub: '7온스 경량 보온 충전재 · 패딩 베스트와 기준 동일',
+          tabs: {
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>하프패딩 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>마른 체형</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>배가 나왔거나 덩치가 있는 체형</strong>: <strong>한 치수 업</strong> 추천</div>' +
+                    '<div class="img-box"><img src="guide/uniform-size.webp" alt="기준 유니폼 실측 사이즈표" /></div><div class="hint">기준이 되는 ZD 유니폼 공식 사이즈표 (눌러서 확대)</div></div>'
+            },
+            info: {
+              label: '특징',
+              html: '<div class="card"><h3>하프패딩 사양</h3>' +
+                    specHtml([{ name: '7온스 충전재', badge: '경량 보온', desc: '패딩 베스트와 동일한 충전 사양이며, 겨울철 이동·훈련 보온용으로 추천합니다.' }]) + '</div>'
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        }
+      };
+
+      var prodBtns = document.querySelectorAll('.prod-btn');
+      var subtabsEl = document.getElementById('subtabs');
+      var contentEl = document.getElementById('content');
       var modal = document.getElementById('modal');
       var modalImg = document.getElementById('modal-img');
-      document.querySelectorAll('.img-box img').forEach(function (img) {
-        img.addEventListener('click', function () {
-          modalImg.src = img.src;
-          modal.classList.add('open');
+      var smsCta = document.getElementById('sms-cta');
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      var curProd = 'uniform';
+      var curTab = 'fabric';
+
+      function bindZoom() {
+        contentEl.querySelectorAll('.img-box img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            modalImg.src = img.src;
+            modal.classList.add('open');
+          });
         });
+      }
+
+      function updateSms(prodTitle) {
+        var msg = '안녕하세요 장세윤 대리님, ZD스포츠 [' + prodTitle + '] 가이드 보고 문의드립니다.\n- 팀명/인원: \n- 원하시는 원단/옵션: ';
+        smsCta.href = 'sms:01098850504' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+      }
+
+      function render(prod, tab) {
+        if (!DATA[prod]) prod = 'uniform';
+        var p = DATA[prod];
+        var tabKeys = Object.keys(p.tabs);
+        if (!tab || !p.tabs[tab]) tab = tabKeys[0];
+        curProd = prod;
+        curTab = tab;
+
+        prodBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.prod === prod); });
+        subtabsEl.innerHTML = tabKeys.map(function (k) {
+          return '<button class="subtab' + (k === tab ? ' active' : '') + '" data-tab="' + k + '">' + p.tabs[k].label + '</button>';
+        }).join('');
+        subtabsEl.querySelectorAll('.subtab').forEach(function (b) {
+          b.addEventListener('click', function () { render(curProd, b.dataset.tab); });
+        });
+
+        contentEl.innerHTML =
+          '<div class="hero-head"><h2 class="sec-title">' + p.title + '</h2><span class="sec-tag">' + p.tag + '</span></div>' +
+          '<p class="sec-sub">' + p.sub + '</p>' +
+          p.tabs[tab].html;
+
+        bindZoom();
+        updateSms(p.title);
+        history.replaceState(null, '', '#' + prod + '/' + tab);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      prodBtns.forEach(function (b) {
+        b.addEventListener('click', function () { render(b.dataset.prod, null); });
       });
+
       document.getElementById('modal-close').addEventListener('click', function () { modal.classList.remove('open'); });
       modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
 
-      var msg = '안녕하세요 장세윤 대리님, ZD스포츠 원단·사이즈 가이드 보고 문의드립니다.\n- 팀명/인원: \n- 희망 품목: ';
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      document.getElementById('sms-cta').href = 'sms:01098850504' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+      var h = (location.hash || '').replace('#', '').split('/');
+      render(h[0] || 'uniform', h[1] || null);
     })();
   </script>
 </body>
