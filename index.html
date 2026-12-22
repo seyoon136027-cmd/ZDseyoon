@@ -126,12 +126,19 @@
     <div class="divider-short"></div>
     <div class="silver-band"></div>
     <nav class="links">
-      <a class="btn btn-primary" href="https://zdsports.channel.io/home" target="_blank" rel="noopener">
+      <a class="btn btn-primary" id="sms-btn" href="sms:01098850504">
         <div>
-          <div class="title">채널톡 바로 상담하기</div>
-          <div class="sub">견적 · 당일~익일 무료 시안 문의</div>
+          <div class="title">문자 바로 보내기</div>
+          <div class="sub">장세윤 직통 · 견적·무료 시안 문의</div>
         </div>
         <span class="arrow">→</span>
+      </a>
+      <a class="btn btn-glass" href="tel:01098850504">
+        <div>
+          <div class="title">전화 바로 연결</div>
+          <div class="sub">010-9885-0504 · 장세윤 직통</div>
+        </div>
+        <span class="arrow">›</span>
       </a>
       <a class="btn btn-glass" href="https://zdsports.co.kr" target="_blank" rel="noopener">
         <div>
@@ -144,13 +151,6 @@
         <div>
           <div class="title">공식 인스타그램</div>
           <div class="sub">@zdsports_official · 납품·시안 포트폴리오</div>
-        </div>
-        <span class="arrow">›</span>
-      </a>
-      <a class="btn btn-glass" href="tel:01098850504">
-        <div>
-          <div class="title">전화 바로 연결</div>
-          <div class="sub">010-9885-0504 · 장세윤</div>
         </div>
         <span class="arrow">›</span>
       </a>
@@ -167,5 +167,14 @@
       T. 070.7005.1981 · ZD SPORTS (가온기획)
     </footer>
   </main>
+  <script>
+    (function () {
+      var msg = '안녕하세요 장세윤님, ZD스포츠 유니폼·단체복 문의드립니다.\n- 팀명/인원: \n- 희망 품목: ';
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      var sep = isIOS ? '&' : '?';
+      var el = document.getElementById('sms-btn');
+      if (el) el.href = 'sms:01098850504' + sep + 'body=' + encodeURIComponent(msg);
+    })();
+  </script>
 </body>
 </html>
