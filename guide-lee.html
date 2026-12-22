@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZD스포츠 품목별 가이드 | 영업팀 팀장 이종태</title>
+  <meta property="og:title" content="ZD스포츠 품목별 가이드 (원단 · 사이즈 · 아트워크 · 폰트)" />
+  <meta property="og:description" content="유니폼 · 하프집업 · 트랙자켓 · 윈드브레이커 · 패딩 베스트 · 하프패딩 원단/사이즈/폰트 가이드" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background: #141416;
+      color: #f4f5f7;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 20, 22, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 13px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back {
+      color: #d8dade;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    /* Row 1: Product selector grid */
+    .product-grid {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 4px 16px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .prod-btn {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfd2d7;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .prod-btn.active {
+      background: #FABF1B;
+      color: #14161a;
+      border-color: #FABF1B;
+      font-weight: 700;
+    }
+    /* Row 2: Sub-tabs for the active product */
+    .subtabs-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(26, 27, 31, 0.92);
+    }
+    .subtabs {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 9px 16px;
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #c2c6ce;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: #2f3138;
+      color: #ffffff;
+      border-color: #FABF1B;
+      font-weight: 700;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+    }
+    .hero-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sec-tag {
+      font-size: 11.5px;
+      color: #9ea3ac;
+      white-space: nowrap;
+    }
+    .sec-sub {
+      font-size: 12.5px;
+      color: #a4a8b0;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .card {
+      background: #1d1e22;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #2e2f35;
+      color: #e4e6eb;
+      white-space: nowrap;
+    }
+    .badge-hi {
+      background: #FABF1B;
+      color: #14161a;
+    }
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spec-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 10px;
+    }
+    .spec-item:first-child { border-top: none; padding-top: 0; }
+    .spec-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .spec-desc {
+      font-size: 12.5px;
+      color: #b8bcc4;
+      line-height: 1.5;
+    }
+    .size-callout {
+      background: #272930;
+      border-left: 3px solid #FABF1B;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #f0f2f5;
+      margin-bottom: 12px;
+    }
+    .img-box {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .img-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: #8f949d;
+      margin-top: 7px;
+      text-align: center;
+    }
+    .cta-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 25;
+      background: rgba(20, 20, 22, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+    }
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .cta-white { background: #FABF1B; color: #14161a; }
+    .cta-dark { background: #2b2c32; color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.94);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 56px 8px 24px;
+    }
+    .modal.open { display: block; }
+    .modal img { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; background: #fff; }
+    .modal-close {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 60;
+      border: none;
+      background: #fafafa;
+      color: #141416;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="./?v=6">← 명함으로</a>
+      <div class="brand">ZD스포츠 품목별 가이드</div>
+      <div style="width:68px;"></div>
+    </div>
+    <div class="product-grid" id="product-grid">
+      <button class="prod-btn" data-prod="uniform">유니폼</button>
+      <button class="prod-btn" data-prod="halfzip">하프집업</button>
+      <button class="prod-btn" data-prod="trackjacket">트랙자켓</button>
+      <button class="prod-btn" data-prod="windbreaker">윈드브레이커</button>
+      <button class="prod-btn" data-prod="paddingvest">패딩 베스트</button>
+      <button class="prod-btn" data-prod="halfpadding">하프패딩</button>
+    </div>
+    <div class="subtabs-wrap">
+      <div class="subtabs" id="subtabs"></div>
+    </div>
+  </header>
+
+  <main id="content"></main>
+
+  <div class="cta-bar">
+    <div class="cta-inner">
+      <a class="cta cta-white" id="sms-cta" href="sms:01071653898">문자 바로 문의</a>
+      <a class="cta cta-dark" href="tel:01071653898">전화 · 이종태 팀장</a>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close">닫기 ×</button>
+    <img id="modal-img" src="" alt="확대 보기" />
+  </div>
+
+  <script>
+    (function () {
+      var UNIFORM_FABRICS = [
+        { name: '인터록', badge: '기본 원단', desc: '인쇄가 매우 선명하고 가볍고 부드럽습니다. 내구성과 신축성이 뛰어납니다.' },
+        { name: '기능성PK', badge: '기본 원단', desc: '에어로실버 기능성 원단. 빠르게 흡수·건조되고 세탁 후에도 구김과 변형이 적습니다.' },
+        { name: '프리미엄PK', badge: '장당 +10,000원', hi: true, desc: '부드럽고 쾌적한 최고급 원단입니다. 벨크로 등 날카로운 곳에 올이 나갈 수 있습니다.' },
+        { name: 'TMESH', badge: '장당 +10,000원', hi: true, desc: '신축성 있는 최고급 원단으로 부드럽고 가벼우며 내구성도 준수합니다.' },
+        { name: '그리드', badge: '양면 전용', desc: '그리드 조직감에 얇고 가벼운 촉감. 단면 제작도 가능하나 기간이 더 소요됩니다.' }
+      ];
+
+      var OUTER_FABRICS = [
+        { name: '인터록본딩', badge: '3겹 방수·방풍', desc: '겉감과 부드러운 메쉬 안감 사이에 방수 코팅지를 결합했습니다.' },
+        { name: '벤트리', badge: '4방 스트레치', desc: '고기능성 사방 스트레치 원단으로 신축성과 착용감이 뛰어납니다.' },
+        { name: '쿠션지', badge: '환절기 추천', desc: '부드러운 착용감과 높은 신축성. 가을·겨울 환절기에 좋습니다.' },
+        { name: '쿠션기모지', badge: '겨울 보온', desc: '기능성 스판 기모 소재로 보온성이 매우 뛰어나고 신축성도 우수합니다.' }
+      ];
+
+      function specHtml(list) {
+        return '<div class="spec-list">' + list.map(function (it) {
+          return '<div class="spec-item">' +
+            '<div class="spec-name"><span>' + it.name + '</span><span class="badge' + (it.hi ? ' badge-hi' : '') + '">' + it.badge + '</span></div>' +
+            '<div class="spec-desc">' + it.desc + '</div></div>';
+        }).join('') + '</div>';
+      }
+
+      function imgCard(title, src, alt, hint) {
+        return '<div class="card">' +
+          (title ? '<h3>' + title + '</h3>' : '') +
+          '<div class="img-box"><img src="' + src + '" alt="' + alt + '" loading="lazy" /></div>' +
+          (hint ? '<div class="hint">' + hint + '</div>' : '') +
+          '</div>';
+      }
+
+      var DATA = {
+        uniform: {
+          title: '유니폼',
+          tag: 'UNIFORM',
+          sub: '커스텀 유니폼 원단 5종 · 실측 사이즈 · 아트워크/폰트 안내',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>유니폼 원단 5종 <span class="badge">실물 스와치</span></h3>' + specHtml(UNIFORM_FABRICS) +
+                    '<div class="img-box"><img src="guide/uniform-fabric.webp" alt="유니폼 원단 5종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: imgCard('유니폼 공식 실측 사이즈표', 'guide/uniform-size.webp', 'ZD 유니폼 사이즈표', '길게 이어진 표입니다 · 눌러서 확대한 뒤 손가락으로 키워 보세요')
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 등번호 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '세로로 긴 가이드입니다 · 탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '가이드에 없는 색상은 사진과 함께 문의하시면 최대한 맞춰 드립니다')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '커스텀 제품은 주문 제작으로 시안 확정 후 교환·반품이 어렵습니다')
+            }
+          }
+        },
+        halfzip: {
+          title: '하프집업',
+          tag: 'HALF-ZIP',
+          sub: '원단 4종 선택 가능 · 사이즈는 ZD 유니폼 실측 기준',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>하프집업 원단 4종 <span class="badge">실물 스와치</span></h3>' + specHtml(OUTER_FABRICS) +
+                    '<div class="img-box"><img src="guide/halfzip-fabric.webp" alt="하프집업 원단 4종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>하프집업 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>인터록본딩</strong>: 유니폼 기준 <strong>한 치수 업</strong><br />• <strong>쿠션지 · 쿠션기모지</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>벤트리</strong>: 유니폼 기준 상담 권장</div>' +
+                    '<div class="img-box"><img src="guide/halfzip-size.webp" alt="ZD 하프집업 전용 사이즈표" /></div><div class="hint">ZD 하프집업 공식 실측 사이즈표 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '원하는 색이 없으면 사진으로 문의해 주세요')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        trackjacket: {
+          title: '트랙자켓',
+          tag: 'TRACK JACKET',
+          sub: '원단 4종 선택 가능 · 하프집업과 사이즈 기준 동일',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>트랙자켓 원단 4종 <span class="badge">실물 스와치</span></h3>' + specHtml(OUTER_FABRICS) +
+                    '<div class="img-box"><img src="guide/trackjacket-fabric.webp" alt="트랙자켓 전용 원단 4종" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>트랙자켓 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>인터록본딩</strong>: 유니폼 기준 <strong>한 치수 업</strong><br />• <strong>쿠션지 · 쿠션기모지</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>벤트리</strong>: 유니폼 기준 상담 권장</div>' +
+                    '<div class="img-box"><img src="guide/trackjacket-size.webp" alt="ZD 트랙자켓 전용 사이즈표" /></div><div class="hint">ZD 트랙자켓 공식 실측 사이즈표 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        windbreaker: {
+          title: '윈드브레이커',
+          tag: 'WINDBREAKER',
+          sub: '우븐 소재 · 생활방수 · 넥타입 3종 선택 가능',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>윈드브레이커 우븐 원단 <span class="badge">생활방수</span></h3>' +
+                    specHtml([{ name: '우븐 (WOVEN)', badge: '기본 원단', desc: '가볍고 얇지만 보온성이 뛰어나고 생활 방수가 가능한 바람막이 소재입니다.' }]) +
+                    '<div class="img-box"><img src="guide/wind-fabric.webp" alt="윈드브레이커 우븐 원단" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            neck: {
+              label: '넥타입',
+              html: imgCard('넥타입 3종 선택 (주문 시 지정)', 'guide/wind-neckguide.webp', '윈드브레이커 넥타입 3종', '목지퍼(사선 지퍼) · 목밴딩(라운드넥) · 하프집업(중앙 지퍼)')
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>윈드브레이커 추천 사이즈 <span class="badge badge-hi">한 치수 다운</span></h3>' +
+                    '<div class="size-callout">• <strong>유니폼 기준 한 치수 다운</strong>해서 선택해 주세요.<br />• 넉넉한 오버핏을 원하시면 유니폼과 동일 사이즈로 문의해 주세요.</div>' +
+                    '<div class="img-box"><img src="guide/windbreaker-size.webp" alt="ZD 윈드브레이커 전용 사이즈표" /></div><div class="hint">ZD 윈드브레이커 공식 실측 사이즈표 · 넥타입별 수록 (눌러서 확대)</div></div>'
+            },
+            artwork: {
+              label: '아트워크·폰트',
+              html: imgCard('공식 아트워크 · 글씨체(폰트)', 'guide/artwork-fonts.webp', 'ZD 아트워크 및 폰트 가이드', '탭 후 확대해서 보세요')
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        paddingvest: {
+          title: '패딩 베스트',
+          tag: 'PADDING VEST',
+          sub: '패딩우븐 (생활 방수 · 7온스 충전재) · 체형별 사이즈 추천',
+          tabs: {
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>패딩 베스트 원단 <span class="badge badge-hi">패딩우븐</span></h3>' +
+                    specHtml([{ name: '패딩우븐 (TOP)', badge: '7온스 충전재', desc: '생활 방수 겉감 내부에 7온스 패딩 충전재가 내장되어 있어, 얇으면서도 가볍고 따뜻한 착용감을 제공합니다.' }]) +
+                    '<div class="img-box"><img src="guide/padding-fabric.jpg" alt="ZD 패딩베스트 패딩우븐 원단" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>패딩 베스트 추천 사이즈 <span class="badge badge-hi">유니폼 기준</span></h3>' +
+                    '<div class="size-callout">• <strong>마른 체형</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>배가 나왔거나 덩치가 있는 체형</strong>: <strong>한 치수 업</strong> 추천</div>' +
+                    '<div class="img-box"><img src="guide/paddingvest-size.jpg" alt="ZD 패딩 베스트 공식 사이즈표" /></div><div class="hint">ZD 패딩 베스트 공식 실측 사이즈표 (눌러서 확대)</div></div>'
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        },
+        halfpadding: {
+          title: '하프패딩',
+          tag: 'HALF PADDING',
+          sub: '패딩우븐 (생활 방수 · 7온스 충전재) · 아동 65~85 / 성인 90~120',
+          tabs: {
+            size: {
+              label: '사이즈',
+              html: '<div class="card"><h3>하프패딩 공식 사이즈표 <span class="badge badge-hi">아동·성인</span></h3>' +
+                    '<div class="size-callout">• <strong>마른 체형</strong>: 유니폼 기준과 <strong>동일</strong><br />• <strong>배가 나왔거나 덩치가 있는 체형</strong>: <strong>한 치수 업</strong> 추천</div>' +
+                    '<div class="img-box"><img src="guide/halfpadding-size.jpg" alt="ZD 하프패딩 공식 사이즈표" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요 (총기장 · 어깨너비 · 팔길이 cm)</div></div>'
+            },
+            fabric: {
+              label: '원단',
+              html: '<div class="card"><h3>하프패딩 원단 <span class="badge badge-hi">패딩우븐</span></h3>' +
+                    specHtml([{ name: '패딩우븐 (TOP)', badge: '7온스 충전재', desc: '생활 방수 겉감 내부에 7온스 패딩 충전재가 내장되어 있어, 얇으면서도 가볍고 따뜻한 착용감을 제공합니다.' }]) +
+                    '<div class="img-box"><img src="guide/padding-fabric.jpg" alt="ZD 패딩우븐 원단" /></div><div class="hint">이미지를 눌러 크게 볼 수 있어요</div></div>'
+            },
+            color: {
+              label: '컬러',
+              html: imgCard('공식 컬러 가이드', 'guide/color-guide.webp', 'ZD 컬러 가이드', '')
+            },
+            care: {
+              label: '세탁·배송',
+              html: imgCard('세탁 및 취급 주의사항 · 배송 안내', 'guide/care-delivery.webp', 'ZD 세탁 및 배송 안내', '')
+            }
+          }
+        }
+      };
+
+      var prodBtns = document.querySelectorAll('.prod-btn');
+      var subtabsEl = document.getElementById('subtabs');
+      var contentEl = document.getElementById('content');
+      var modal = document.getElementById('modal');
+      var modalImg = document.getElementById('modal-img');
+      var smsCta = document.getElementById('sms-cta');
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      var curProd = 'uniform';
+      var curTab = 'fabric';
+
+      function bindZoom() {
+        contentEl.querySelectorAll('.img-box img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            modalImg.src = img.src;
+            modal.classList.add('open');
+          });
+        });
+      }
+
+      function updateSms(prodTitle) {
+        var msg = '안녕하세요 이종태 팀장님, ZD스포츠 [' + prodTitle + '] 가이드 보고 문의드립니다.\n- 팀명/인원: \n- 원하시는 원단/옵션: ';
+        smsCta.href = 'sms:01071653898' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+      }
+
+      function render(prod, tab) {
+        if (!DATA[prod]) prod = 'uniform';
+        var p = DATA[prod];
+        var tabKeys = Object.keys(p.tabs);
+        if (!tab || !p.tabs[tab]) tab = tabKeys[0];
+        curProd = prod;
+        curTab = tab;
+
+        prodBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.prod === prod); });
+        subtabsEl.innerHTML = tabKeys.map(function (k) {
+          return '<button class="subtab' + (k === tab ? ' active' : '') + '" data-tab="' + k + '">' + p.tabs[k].label + '</button>';
+        }).join('');
+        subtabsEl.querySelectorAll('.subtab').forEach(function (b) {
+          b.addEventListener('click', function () { render(curProd, b.dataset.tab); });
+        });
+
+        contentEl.innerHTML =
+          '<div class="hero-head"><h2 class="sec-title">' + p.title + '</h2><span class="sec-tag">' + p.tag + '</span></div>' +
+          '<p class="sec-sub">' + p.sub + '</p>' +
+          p.tabs[tab].html;
+
+        bindZoom();
+        updateSms(p.title);
+        history.replaceState(null, '', '#' + prod + '/' + tab);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      prodBtns.forEach(function (b) {
+        b.addEventListener('click', function () { render(b.dataset.prod, null); });
+      });
+
+      document.getElementById('modal-close').addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+
+      var h = (location.hash || '').replace('#', '').split('/');
+      render(h[0] || 'uniform', h[1] || null);
+    })();
+  </script>
+</body>
+</html>
